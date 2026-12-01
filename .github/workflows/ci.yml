@@ -69,6 +69,15 @@ jobs:
       # Build with Maven (also runs the unit tests)
       - name: Build Java project with Maven
         run: mvn -B clean package
+      
+            # SonarCloud analysis (SAST + code quality)
+      - name: SonarCloud analysis
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: >
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211:sonar
+          -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+          -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
 
       # Login Docker Hub
       - name: Login to Docker Hub
